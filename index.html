@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Root &amp; Sky — Zero-Waste Vertical Farm Dining</title>
+  <style>
+    :root {
+      --soil: #4A3525;
+      --forest: #2D5A27;
+      --forest-dark: #1E3E1A;
+      --sky: #8DA9C4;
+      --cream: #F4F1EA;
+      --cream-card: #FAF8F4;
+      --text: #1F2421;
+      --muted: #555E58;
+      --border: #DED8CC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(244, 241, 234, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--soil);
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--forest);
+    }
+
+    .hero {
+      max-width: 1120px;
+      margin: 32px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #E2ECE1;
+      color: var(--forest-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      color: var(--soil);
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--forest-dark);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--soil);
+      border: 1.5px solid var(--soil);
+    }
+
+    .btn-secondary:hover {
+      background: var(--soil);
+      color: #fff;
+    }
+
+    .hero-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(74, 53, 37, 0.06);
+    }
+
+    .hero-card img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
+    section {
+      max-width: 1120px;
+      margin: 64px auto;
+      padding: 0 24px;
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      font-size: 1.9rem;
+      color: var(--soil);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .card {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .menu-item {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: #e8e4dc;
+    }
+
+    .menu-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .menu-category {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    .menu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .menu-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--soil);
+    }
+
+    .menu-price {
+      font-weight: 700;
+      color: var(--forest-dark);
+      white-space: nowrap;
+    }
+
+    .menu-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--forest);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--soil);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .info-two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .info-two-col h3 {
+      color: var(--soil);
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .spaces-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .space-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .space-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      background: #e8e4dc;
+    }
+
+    .space-card .caption {
+      padding: 18px;
+    }
+
+    .space-card h3 {
+      color: var(--soil);
+      margin-bottom: 6px;
+    }
+
+    .space-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #1b221e;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    footer {
+      margin-top: 72px;
+      background: var(--soil);
+      color: var(--cream);
+      padding: 28px 24px;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <img src="logo.png.png" alt="Root & Sky Logo" />
+        <span>Root &amp; Sky</span>
+      </a>
+      <nav>
+        <a href="#story">Logo &amp; Story</a>
+        <a href="#menu">Menu</a>
+        <a href="#operations">Capacity &amp; Chef</a>
+        <a href="#spaces">Spaces</a>
+        <a href="#video">Promo Video</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="badge">Zero-Waste Vertical Farm Dining</span>
+        <h1>From Deep Roots to an Open Culinary Sky</h1>
+        <p>
+          Root &amp; Sky cultivates crisp greens, herbs, and botanicals in indoor vertical farming
+          towers right beside our dining room, crafting seasonal dishes with minimal waste and
+          maximum flavor.
+        </p>
+        <div class="btn-group">
+          <a href="#menu" class="btn btn-primary">Explore Menu</a>
+          <a href="#operations" class="btn btn-secondary">Restaurant Details</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <img src="logo.png.png" alt="Root & Sky Brand Emblem" />
+        <p style="font-size: 0.9rem; color: var(--muted);">
+          <strong>SoHo, New York</strong> &bull; 22 Tables &bull; 1.9x Daily Turnover
+        </p>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="section-header">
+        <h2>Logo &amp; Brand Story</h2>
+        <p>Why we named our restaurant Root &amp; Sky and what our emblem stands for.</p>
+      </div>
+      <div class="card">
+        <p>
+          The <strong>Root &amp; Sky</strong> emblem represents a continuous ecological cycle. The lower
+          half forms deep, intertwined roots symbolizing our indoor hydroponic vertical farms,
+          nutrient-rich growing media, and respect for raw ingredients. As the lines rise upward,
+          they transform into minimalist architectural arches and an open horizon—representing clean
+          air, zero-waste innovation, and the future of urban gastronomy. Together, they remind
+          every guest that fine dining begins at the root and reaches toward a sustainable sky.
+        </p>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="section-header">
+        <h2>Seasonal Menu</h2>
+        <p>Harvested fresh from our vertical towers and regional sustainable growers.</p>
+      </div>
+
+      <div class="menu-grid">
+        <article class="menu-item">
+          <img src="starter-tartlet.jpg.png" alt="Hydro-Garden Heirloom Tartlet" />
+          <div class="menu-body">
+            <div>
+              <div class="menu-category">Starter</div>
+              <div class="menu-top">
+                <h3 class="menu-title">Hydro-Garden Heirloom Tartlet</h3>
+                <span class="menu-price">$14</span>
+              </div>
+              <p class="menu-desc">
+                Crispy buckwheat shell, whipped goat cheese, micro-basil, and tower-grown cherry tomatoes.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-item">
+          <img src="starter-veloute.jpg.png" alt="Charred Leek & Hazelnut Veloute" />
+          <div class="menu-body">
+            <div>
+              <div class="menu-category">Starter</div>
+              <div class="menu-top">
+                <h3 class="menu-title">Charred Leek &amp; Hazelnut Velout&eacute;</h3>
+                <span class="menu-price">$13</span>
+              </div>
+              <p class="menu-desc">
+                Roasted organic leeks, toasted hazelnut oil, sourdough crisps, and chive blossoms.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-item">
+          <img src="main-seabass.jpg.png" alt="Herb-Crusted Sea Bass & Kelp Broth" />
+          <div class="menu-body">
+            <div>
+              <div class="menu-category">Main Course</div>
+              <div class="menu-top">
+                <h3 class="menu-title">Herb-Crusted Sea Bass &amp; Kelp Broth</h3>
+                <span class="menu-price">$32</span>
+              </div>
+              <p class="menu-desc">
+                Pan-seared sea bass, vertical-farmed bok choy, saffron potatoes, and umami kelp broth.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-item">
+          <img src="main-lionsmane.jpg.jpeg" alt="Smoked Lion's Mane Steak" />
+          <div class="menu-body">
+            <div>
+              <div class="menu-category">Main Course</div>
+              <div class="menu-top">
+                <h3 class="menu-title">Smoked Lion&apos;s Mane Steak</h3>
+                <span class="menu-price">$28</span>
+              </div>
+              <p class="menu-desc">
+                Glazed urban-farmed lion&apos;s mane mushroom, parsnip pur&eacute;e, and pickled mustard seeds.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-item">
+          <img src="main-duck.jpg.jpeg" alt="Free-Range Duck & Blackberry Reduction" />
+          <div class="menu-body">
+            <div>
+              <div class="menu-category">Main Course</div>
+              <div class="menu-top">
+                <h3 class="menu-title">Free-Range Duck &amp; Blackberry Reduction</h3>
+                <span class="menu-price">$34</span>
+              </div>
+              <p class="menu-desc">
+                Crispy skin duck breast, roasted purple carrots, wild rice, and garden thyme jus.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-item">
+          <img src="dessert-pannacotta.jpg.jpeg" alt="Skyline Honey & Lavender Panna Cotta" />
+          <div class="menu-body">
+            <div>
+              <div class="menu-category">Dessert</div>
+              <div class="menu-top">
+                <h3 class="menu-title">Skyline Honey &amp; Lavender Panna Cotta</h3>
+                <span class="menu-price">$12</span>
+              </div>
+              <p class="menu-desc">
+                Rooftop wildflower honey, lavender infusion, oat crumble, and edible viola petals.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-item">
+          <img src="beverage-spritz.jpg.jpeg" alt="Zero-Waste Citrus & Rosemary Spritz" />
+          <div class="menu-body">
+            <div>
+              <div class="menu-category">Beverage</div>
+              <div class="menu-top">
+                <h3 class="menu-title">Zero-Waste Citrus &amp; Rosemary Spritz</h3>
+                <span class="menu-price">$9</span>
+              </div>
+              <p class="menu-desc">
+                Upcycled citrus peel cordial, fresh vertical-tower rosemary, and sparkling botanical water.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="operations">
+      <div class="section-header">
+        <h2>Capacity, Operations &amp; Leadership</h2>
+        <p>Key operational metrics, founder background, and where to find us.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-value">22 Tables</div>
+          <div class="stat-label">76 seats total (10x2, 8x4, 4x6)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">15 Staff</div>
+          <div class="stat-label">Kitchen, vertical farm &amp; service team</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">280 m&sup2;</div>
+          <div class="stat-label">Dining, vertical atrium &amp; kitchen</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">1.9x / Day</div>
+          <div class="stat-label">Daily table turnover (~140&ndash;145 guests)</div>
+        </div>
+      </div>
+
+      <div class="info-two-col">
+        <div class="card">
+          <h3>Chef &amp; Founder: Maya Vance</h3>
+          <p style="color: var(--muted);">
+            Maya Vance is a culinary innovator and urban agriculture advocate focused on reducing
+            food miles through indoor hydroponic cultivation. After working in farm-to-table
+            kitchens, she created Root &amp; Sky to pair transparent sourcing with calm, attentive
+            table service.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Location &amp; Contact</h3>
+          <p style="color: var(--muted);">
+            <strong>Address:</strong> 148 Mercer Street, SoHo, New York, NY 10012<br />
+            <strong>Hours:</strong> Tue&ndash;Sun, 12:00 PM &ndash; 11:00 PM<br />
+            <strong>Phone:</strong> +1 (212) 555-0183<br />
+            <strong>Email:</strong> hello@rootandsky.example
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="spaces">
+      <div class="section-header">
+        <h2>Outside &amp; Inside Root &amp; Sky</h2>
+        <p>Architectural street presence and our living vertical-farm dining room.</p>
+      </div>
+
+      <div class="spaces-grid">
+        <article class="space-card">
+          <img src="exterior.jpg.png" alt="Root & Sky Exterior" />
+          <div class="caption">
+            <h3>Exterior Facade</h3>
+            <p>
+              Warm brick and glass storefront on Mercer Street framed by lush greenery and warm
+              evening lighting.
+            </p>
+          </div>
+        </article>
+
+        <article class="space-card">
+          <img src="interior.jpg.png" alt="Root & Sky Interior" />
+          <div class="caption">
+            <h3>Interior &amp; Vertical Towers</h3>
+            <p>
+              Floor-to-ceiling hydroponic towers alongside natural oak tables and calm botanical
+              accents.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="video">
+      <div class="section-header">
+        <h2>Promotional Video</h2>
+        <p>A short introduction to our vertical farm concept, kitchen craft, and dining room (under 2 minutes).</p>
+      </div>
+
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/VIDEO_ID"
+          title="Root & Sky Promotional Video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Root &amp; Sky Restaurant &bull; GMS 1007 Final Project</p>
+  </footer>
+
+</body>
+</html>
