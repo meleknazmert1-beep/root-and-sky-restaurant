@@ -169,6 +169,13 @@
       padding: 8px;
       border-bottom: 1px solid var(--border);
     }
+    .sync-badge {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
   </style>
 </head>
 <body>
@@ -177,7 +184,8 @@
       <h1>Root &amp; Sky — Service &amp; Table Management</h1>
       <p>22 Tables (T1–T22) · Zero-Waste Vertical Farm Dining · Target Turnover: 1.9x</p>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <span class="sync-badge" id="syncStatus">Sheets Sync: Ready</span>
       <a class="nav-btn" href="index.html">View Restaurant Website</a>
       <button class="nav-btn" id="resetBtn" type="button">Reset Demo Data</button>
     </div>
@@ -235,6 +243,8 @@
 
   <script>
     const STORAGE_KEY = "root_and_sky_service_v1";
+    const SHEETS_URL = "https://script.google.com/macros/s/AKfycbzVP23cTn85cGLMK-hAtSu5ZAqr6YZVoZAEDMHSsktIA2i8HELCdvk3xa7h2YMThYh5/exec";
+
     const MENU = [
       { id: "tartlet", name: "Hydro-Garden Heirloom Tartlet", price: 18 },
       { id: "veloute", name: "Roasted Root & Canopy Velouté", price: 16 },
@@ -250,6 +260,24 @@
       { name: "Chloe Kim", role: "Server", range: [13, 17] },
       { name: "Mateo Silva", role: "Sommelier & Runner", range: [18, 22] }
     ];
+
+    function syncToSheets(payload) {
+      const badge = document.getElementById("syncStatus");
+      if (!SHEETS_URL.startsWith("http")) return;
+      if (badge) badge.textContent = "Sheets Sync: Sending...";
+      fetch(SHEETS_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (badge) badge.textContent = "Sheets Sync: Sent ✓";
+      })
+      .catch(() => {
+        if (badge) badge.textContent = "Sheets Sync: Offline";
+      });
+    }
 
     function defaultState() {
       const tables = Array.from({ length: 22 }, (_, i) => {
@@ -363,20 +391,27 @@
       const t = state.tables.find(x => x.id === state.selectedId);
       t.status = "occupied";
       render();
+      syncToSheets({ tableId: t.id, status: t.status, completedTurns: state.completedTurns, revenue: state.revenue, items: t.items });
     });
+
     document.getElementById("billBtn").addEventListener("click", () => {
       const t = state.tables.find(x => x.id === state.selectedId);
       t.status = "billing";
       render();
+      syncToSheets({ tableId: t.id, status: t.status, completedTurns: state.completedTurns, revenue: state.revenue, items: t.items });
     });
+
     document.getElementById("closeBtn").addEventListener("click", () => {
       const t = state.tables.find(x => x.id === state.selectedId);
+      const snapshotItems = [...t.items];
       state.revenue += tableTotal(t);
       if (t.status !== "available") state.completedTurns += 1;
       t.status = "available";
       t.items = [];
       render();
+      syncToSheets({ tableId: t.id, status: "closed", completedTurns: state.completedTurns, revenue: state.revenue, items: snapshotItems });
     });
+
     document.getElementById("resetBtn").addEventListener("click", () => {
       state = defaultState();
       render();
