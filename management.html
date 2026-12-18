@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Root &amp; Sky — Service &amp; Table Management</title>
+  <style>
+    :root {
+      --soil: #4A3525;
+      --forest: #2D5A27;
+      --forest-dark: #1E3E1A;
+      --sky: #8DA9C4;
+      --cream: #F4F1EA;
+      --card: #FAF8F4;
+      --text: #1F2421;
+      --muted: #5F6762;
+      --border: #DED8CC;
+      --free-bg: #E6F2E5;
+      --free-bd: #5C9456;
+      --occ-bg: #FDECEC;
+      --occ-bd: #C84B4B;
+      --bill-bg: #FFF6E0;
+      --bill-bd: #C9931B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+    }
+    header {
+      background: var(--forest-dark);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.2rem; }
+    header p { margin: 2px 0 0; font-size: 0.85rem; opacity: 0.85; }
+    .nav-btn {
+      color: #fff;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: transparent;
+      cursor: pointer;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.12); }
+    main {
+      max-width: 1280px;
+      margin: 20px auto;
+      padding: 0 18px 40px;
+      display: grid;
+      gap: 18px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat .label { font-size: 0.8rem; color: var(--muted); }
+    .stat .val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 1.05rem; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .filter-btn.active { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .tables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 10px;
+    }
+    .table-card {
+      border-radius: 10px;
+      padding: 10px;
+      border: 2px solid var(--free-bd);
+      background: var(--free-bg);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .table-card:hover { transform: translateY(-2px); }
+    .table-card.occupied { background: var(--occ-bg); border-color: var(--occ-bd); }
+    .table-card.billing { background: var(--bill-bg); border-color: var(--bill-bd); }
+    .table-card.selected { outline: 3px solid var(--soil); }
+    .t-top { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.95rem; }
+    .t-meta { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .t-total { font-size: 0.85rem; font-weight: 600; margin-top: 6px; }
+    .menu-list { display: grid; gap: 8px; margin: 10px 0 14px; }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #fff;
+      font-size: 0.9rem;
+    }
+    .menu-item button {
+      background: var(--forest);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+    .order-lines { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 6px; }
+    .order-lines li {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 4px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .actions button {
+      flex: 1;
+      min-width: 110px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .actions button.primary { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .actions button.warn { background: var(--soil); color: #fff; border-color: var(--soil); }
+    table.staff { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    table.staff th, table.staff td {
+      text-align: left;
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Root &amp; Sky — Service &amp; Table Management</h1>
+      <p>22 Tables (T1–T22) · Zero-Waste Vertical Farm Dining · Target Turnover: 1.9x</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="nav-btn" href="index.html">View Restaurant Website</a>
+      <button class="nav-btn" id="resetBtn" type="button">Reset Demo Data</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats" id="statsBar"></section>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Service Floor (T1–T22)</h2>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="available">Available</button>
+          <button class="filter-btn" data-filter="occupied">Occupied</button>
+          <button class="filter-btn" data-filter="billing">Billing</button>
+        </div>
+        <div class="tables-grid" id="tablesGrid"></div>
+      </section>
+
+      <aside class="panel" id="orderPanel">
+        <h2 id="selectedTitle">Select a Table</h2>
+        <p id="selectedMeta" style="font-size:0.85rem;color:var(--muted);margin:0 0 10px;"></p>
+
+        <div class="actions" style="margin-bottom:12px;">
+          <button type="button" id="seatBtn" class="primary">Seat Table</button>
+          <button type="button" id="billBtn">Request Bill</button>
+          <button type="button" id="closeBtn" class="warn">Close &amp; Turn Table</button>
+        </div>
+
+        <h3 style="margin:0 0 6px;font-size:0.95rem;">Active Order</h3>
+        <ul class="order-lines" id="orderLines"></ul>
+        <div style="font-weight:700;margin-bottom:12px;" id="orderTotal">Total: $0.00</div>
+
+        <h3 style="margin:0 0 6px;font-size:0.95rem;">Add Menu Item</h3>
+        <div class="menu-list" id="menuList"></div>
+      </aside>
+    </div>
+
+    <section class="panel">
+      <h2>Service Staff Assignment</h2>
+      <table class="staff">
+        <thead>
+          <tr>
+            <th>Employee</th>
+            <th>Role</th>
+            <th>Assigned Tables</th>
+            <th>Active Tables</th>
+          </tr>
+        </thead>
+        <tbody id="staffBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "root_and_sky_service_v1";
+    const MENU = [
+      { id: "tartlet", name: "Hydro-Garden Heirloom Tartlet", price: 18 },
+      { id: "veloute", name: "Roasted Root & Canopy Velouté", price: 16 },
+      { id: "seabass", name: "Herb-Crusted Sea Bass", price: 38 },
+      { id: "lionsmane", name: "Smoked Lion's Mane Steak", price: 34 },
+      { id: "duck", name: "Vertical Farm Duck Breast", price: 42 },
+      { id: "spritz", name: "Zero-Waste Citrus Spritz", price: 14 },
+      { id: "pannacotta", name: "Botanical Panna Cotta", price: 15 }
+    ];
+    const STAFF = [
+      { name: "Elena Vance", role: "Floor Lead", range: [1, 6] },
+      { name: "Tariq Al-Mansoor", role: "Server", range: [7, 12] },
+      { name: "Chloe Kim", role: "Server", range: [13, 17] },
+      { name: "Mateo Silva", role: "Sommelier & Runner", range: [18, 22] }
+    ];
+
+    function defaultState() {
+      const tables = Array.from({ length: 22 }, (_, i) => {
+        const num = i + 1;
+        const seats = num <= 14 ? 4 : 2;
+        let status = "available";
+        let items = [];
+        if ([2, 5, 8, 11, 15, 19].includes(num)) {
+          status = "occupied";
+          items = [{ ...MENU[2], qty: 1 }, { ...MENU[5], qty: 2 }];
+        } else if ([3, 12].includes(num)) {
+          status = "billing";
+          items = [{ ...MENU[0], qty: 2 }, { ...MENU[3], qty: 1 }];
+        }
+        return { id: "T" + num, num, seats, status, items };
+      });
+      return { tables, completedTurns: 19, revenue: 2480, filter: "all", selectedId: "T2" };
+    }
+
+    let state = loadState();
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return defaultState();
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function tableTotal(t) {
+      return t.items.reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function render() {
+      saveState();
+      const occupiedCount = state.tables.filter(t => t.status === "occupied").length;
+      const billingCount = state.tables.filter(t => t.status === "billing").length;
+      const activeCount = occupiedCount + billingCount;
+      const turnover = ((state.completedTurns + activeCount) / 22).toFixed(2);
+
+      document.getElementById("statsBar").innerHTML = `
+        <div class="stat"><div class="label">Active Tables</div><div class="val">${activeCount} / 22</div></div>
+        <div class="stat"><div class="label">Available / Billing</div><div class="val">${22 - activeCount} / ${billingCount}</div></div>
+        <div class="stat"><div class="label">Daily Turnover (Target 1.9x)</div><div class="val">${turnover}x</div></div>
+        <div class="stat"><div class="label">Completed Turns / Revenue</div><div class="val">${state.completedTurns} · $${state.revenue}</div></div>
+      `;
+
+      const filtered = state.tables.filter(t => state.filter === "all" ? true : t.status === state.filter);
+      document.getElementById("tablesGrid").innerHTML = filtered.map(t => `
+        <div class="table-card ${t.status} ${t.id === state.selectedId ? "selected" : ""}" data-id="${t.id}">
+          <div class="t-top"><span>${t.id}</span><span>${t.seats}p</span></div>
+          <div class="t-meta">${t.status.toUpperCase()}</div>
+          <div class="t-total">$${tableTotal(t).toFixed(0)}</div>
+        </div>
+      `).join("");
+
+      const current = state.tables.find(t => t.id === state.selectedId) || state.tables[0];
+      state.selectedId = current.id;
+      document.getElementById("selectedTitle").textContent = `Table ${current.id} (${current.seats} seats)`;
+      document.getElementById("selectedMeta").textContent = `Status: ${current.status.toUpperCase()}`;
+
+      document.getElementById("orderLines").innerHTML = current.items.length
+        ? current.items.map(i => `<li><span>${i.qty}× ${i.name}</span><span>$${(i.price * i.qty).toFixed(2)}</span></li>`).join("")
+        : `<li style="color:var(--muted);">No active items</li>`;
+      document.getElementById("orderTotal").textContent = `Total: $${tableTotal(current).toFixed(2)}`;
+
+      document.getElementById("menuList").innerHTML = MENU.map(m => `
+        <div class="menu-item">
+          <div><strong>${m.name}</strong><br><span style="color:var(--muted);font-size:0.82rem;">$${m.price.toFixed(2)}</span></div>
+          <button type="button" data-add="${m.id}">+ Add</button>
+        </div>
+      `).join("");
+
+      document.getElementById("staffBody").innerHTML = STAFF.map(s => {
+        const assigned = state.tables.filter(t => t.num >= s.range[0] && t.num <= s.range[1]);
+        const active = assigned.filter(t => t.status !== "available").length;
+        return `<tr><td>${s.name}</td><td>${s.role}</td><td>T${s.range[0]}–T${s.range[1]}</td><td>${active}</td></tr>`;
+      }).join("");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.filter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    document.getElementById("tablesGrid").addEventListener("click", e => {
+      const card = e.target.closest(".table-card");
+      if (!card) return;
+      state.selectedId = card.dataset.id;
+      render();
+    });
+
+    document.getElementById("menuList").addEventListener("click", e => {
+      const id = e.target.dataset.add;
+      if (!id) return;
+      const t = state.tables.find(x => x.id === state.selectedId);
+      const dish = MENU.find(m => m.id === id);
+      if (t.status === "available") t.status = "occupied";
+      const existing = t.items.find(i => i.id === id);
+      if (existing) existing.qty += 1;
+      else t.items.push({ ...dish, qty: 1 });
+      render();
+    });
+
+    document.getElementById("seatBtn").addEventListener("click", () => {
+      const t = state.tables.find(x => x.id === state.selectedId);
+      t.status = "occupied";
+      render();
+    });
+    document.getElementById("billBtn").addEventListener("click", () => {
+      const t = state.tables.find(x => x.id === state.selectedId);
+      t.status = "billing";
+      render();
+    });
+    document.getElementById("closeBtn").addEventListener("click", () => {
+      const t = state.tables.find(x => x.id === state.selectedId);
+      state.revenue += tableTotal(t);
+      if (t.status !== "available") state.completedTurns += 1;
+      t.status = "available";
+      t.items = [];
+      render();
+    });
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state = defaultState();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
